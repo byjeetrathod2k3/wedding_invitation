@@ -3,6 +3,8 @@
 
 @layer base {
   html {
+    color-scheme: only light;
+    forced-color-adjust: none;
     scroll-behavior: auto;
     background-color: var(--color-warm-ivory);
     color: var(--color-dark-brown);
@@ -19,6 +21,10 @@
   }
 
   body {
+    color-scheme: only light;
+    forced-color-adjust: none;
+    background-color: var(--color-warm-ivory);
+    color: var(--color-dark-brown);
     overflow-x: clip;
     font-feature-settings: "kern" 1, "liga" 1;
     text-rendering: optimizeLegibility;

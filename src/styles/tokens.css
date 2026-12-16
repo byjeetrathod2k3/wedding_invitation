@@ -1,4 +1,6 @@
 :root {
+  color-scheme: only light;
+  forced-color-adjust: none;
   /* Unified Royal Gujarati Heritage Palette */
   --color-royal-ivory: #FBF6EB;
   --color-warm-cream: #F4EADB;

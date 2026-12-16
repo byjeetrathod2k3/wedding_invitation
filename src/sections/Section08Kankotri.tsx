@@ -35,11 +35,11 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
   const bellyBandRightRef = useRef<HTMLDivElement | null>(null);
   const sealRef = useRef<HTMLDivElement | null>(null);
   const peekRef = useRef<HTMLDivElement | null>(null);
+  const scrollCollapseRef = useRef<HTMLDivElement | null>(null);
   const scrollStageRef = useRef<HTMLDivElement | null>(null);
   const sandeshRef = useRef<RoyalSandeshScrollHandle | null>(null);
 
   const progressRef = useRef(0);
-  const manualModeRef = useRef<'auto' | 'manual'>('auto');
   const manualTweenRef = useRef<gsap.core.Tween | null>(null);
   const [isFullyOpen, setIsFullyOpen] = useState(false);
 
@@ -47,9 +47,9 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
   useSectionReveal(sectionRef);
 
   /**
-   * Direct GPU DOM update with zero React re-renders per scroll frame:
-   * - Scroll Down (0 -> 1): Releases wax seal -> Hinges maroon flap in 3D -> Emerges & unrolls Old Sandesh scroll
-   * - Opposite Scroll (1 -> 0): Smoothly rolls Sandesh scroll shut -> Returns into lifafa -> Closes flap & re-seals
+   * Drives the Lifafa -> Sandesh physical state between 0 (sealed) and 1 (unrolled):
+   * - Tap Open (0 -> 1): Releases wax seal -> Hinges maroon cover & flap -> Expands & unrolls Sandesh scroll
+   * - Tap Close (1 -> 0): Rolls Sandesh scroll shut -> Collapses scroll height cleanly -> Re-seals Lifafa
    */
   const applyProgress = useCallback((rawP: number) => {
     const p = clamp01(rawP);
@@ -60,10 +60,10 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
     const bookSwing = smoothstep(clamp01((p - 0.12) / 0.3));
     const flapOpen = smoothstep(clamp01((p - 0.16) / 0.24));
     const peekRise = smoothstep(clamp01((p - 0.22) / 0.24));
-    const envFade = smoothstep(clamp01((p - 0.38) / 0.2));
+    const envFade = smoothstep(clamp01((p - 0.36) / 0.22));
 
-    const scrollAppear = smoothstep(clamp01((p - 0.32) / 0.2));
-    const unroll = clamp01((p - 0.4) / 0.6);
+    const scrollAppear = smoothstep(clamp01((p - 0.32) / 0.22));
+    const unroll = clamp01((p - 0.38) / 0.62);
 
     if (sealRef.current) {
       sealRef.current.style.opacity = (1 - sealSplit).toFixed(3);
@@ -99,68 +99,144 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
     if (envelopeStageRef.current) {
       const envOpacity = 1 - envFade;
       envelopeStageRef.current.style.opacity = envOpacity.toFixed(3);
-      envelopeStageRef.current.style.transform = `translate3d(-50%, ${(envFade * 22).toFixed(1)}px, 0) scale(${(1 - envFade * 0.06).toFixed(3)})`;
+      envelopeStageRef.current.style.transform = `translate3d(0, ${(envFade * 16).toFixed(1)}px, 0) scale(${(1 - envFade * 0.05).toFixed(3)})`;
       envelopeStageRef.current.style.pointerEvents = envOpacity > 0.5 ? 'auto' : 'none';
     }
 
     if (scrollStageRef.current) {
       scrollStageRef.current.style.opacity = scrollAppear.toFixed(3);
-      scrollStageRef.current.style.transform = `translate3d(0, ${((1 - scrollAppear) * 26).toFixed(1)}px, 0) scale(${(0.92 + scrollAppear * 0.08).toFixed(3)})`;
+      scrollStageRef.current.style.transform = `translate3d(0, ${((1 - scrollAppear) * 20).toFixed(1)}px, 0) scale(${(0.94 + scrollAppear * 0.06).toFixed(3)})`;
       scrollStageRef.current.style.pointerEvents = scrollAppear > 0.72 ? 'auto' : 'none';
     }
 
     sandeshRef.current?.setUnroll(unroll);
 
-    const openNow = p >= 0.85;
+    const openNow = p >= 0.88;
     setIsFullyOpen((prev) => (prev === openNow ? prev : openNow));
   }, []);
 
   useEffect(() => {
+    // Initialize strictly in closed tap-to-open state with zero collapsed void
     applyProgress(0);
-    const root = sectionRef.current;
-    if (!root || perf.reducedMotion) return undefined;
-
-    const trigger = ScrollTrigger.create({
-      trigger: root,
-      start: 'top 95%',
-      end: 'top 42%',
-      scrub: 0.55,
-      onUpdate: (self) => {
-        // Opposite upward scroll always gently folds/closes the Sandesh letter back into the lifafa
-        if (manualModeRef.current === 'manual') {
-          if (self.direction === -1 || self.progress < 0.05 || self.progress > 0.95) {
-            manualModeRef.current = 'auto';
-          } else {
-            return;
-          }
-        }
-        applyProgress(self.progress);
-      },
-    });
-
+    if (scrollCollapseRef.current) {
+      gsap.set(scrollCollapseRef.current, {
+        height: 0,
+        opacity: 0,
+        overflow: 'hidden',
+        visibility: 'hidden',
+      });
+    }
+    if (envelopeStageRef.current) {
+      gsap.set(envelopeStageRef.current, { height: 'auto', overflow: 'visible' });
+    }
     return () => {
       manualTweenRef.current?.kill();
-      trigger.kill();
     };
-  }, [applyProgress, perf.reducedMotion]);
+  }, [applyProgress]);
 
   const animateToTarget = (target: 0 | 1) => {
-    manualModeRef.current = 'manual';
+    const envEl = envelopeStageRef.current;
+    const colEl = scrollCollapseRef.current;
 
     if (target === 0 && sectionRef.current) {
-      sectionRef.current.scrollIntoView({ behavior: perf.reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    }
-
-    if (perf.reducedMotion) {
-      applyProgress(target);
-      return;
+      sectionRef.current.scrollIntoView({
+        behavior: perf.reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     }
 
     manualTweenRef.current?.kill();
+
+    if (perf.reducedMotion) {
+      if (colEl) {
+        gsap.set(colEl, {
+          height: target === 1 ? 'auto' : 0,
+          opacity: target,
+          overflow: target === 1 ? 'visible' : 'hidden',
+          visibility: target === 1 ? 'visible' : 'hidden',
+        });
+      }
+      if (envEl) {
+        gsap.set(envEl, {
+          height: target === 0 ? 'auto' : 0,
+          opacity: target === 0 ? 1 : 0,
+          overflow: target === 0 ? 'visible' : 'hidden',
+        });
+      }
+      applyProgress(target);
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+      return;
+    }
+
     const proxy = { p: progressRef.current };
+
+    if (target === 1) {
+      if (colEl) {
+        gsap.set(colEl, { visibility: 'visible', height: 'auto', opacity: 1 });
+        const targetScrollH = colEl.getBoundingClientRect().height || scrollStageRef.current?.scrollHeight || 1600;
+        gsap.set(colEl, { height: 0, overflow: 'hidden', opacity: 0 });
+        gsap.to(colEl, {
+          height: targetScrollH,
+          opacity: 1,
+          duration: 0.92,
+          delay: 0.24,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            if (progressRef.current >= 0.95 && scrollCollapseRef.current) {
+              scrollCollapseRef.current.style.height = 'auto';
+              scrollCollapseRef.current.style.overflow = 'visible';
+              ScrollTrigger.refresh();
+            }
+          },
+        });
+      }
+      if (envEl) {
+        gsap.to(envEl, {
+          height: 0,
+          overflow: 'hidden',
+          duration: 0.46,
+          delay: 0.34,
+          ease: 'power2.inOut',
+        });
+      }
+    } else {
+      if (colEl) {
+        const curH = colEl.offsetHeight || scrollStageRef.current?.offsetHeight || 0;
+        gsap.set(colEl, { height: curH, overflow: 'hidden' });
+        gsap.to(colEl, {
+          height: 0,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.inOut',
+          onComplete: () => {
+            if (progressRef.current <= 0.05 && scrollCollapseRef.current) {
+              scrollCollapseRef.current.style.visibility = 'hidden';
+              ScrollTrigger.refresh();
+            }
+          },
+        });
+      }
+      if (envEl) {
+        gsap.set(envEl, { overflow: 'hidden' });
+        const naturalEnvH = envEl.scrollHeight || 340;
+        gsap.to(envEl, {
+          height: naturalEnvH,
+          duration: 0.56,
+          delay: 0.24,
+          ease: 'power2.out',
+          onComplete: () => {
+            if (progressRef.current <= 0.05 && envelopeStageRef.current) {
+              envelopeStageRef.current.style.height = 'auto';
+              envelopeStageRef.current.style.overflow = 'visible';
+            }
+          },
+        });
+      }
+    }
+
     manualTweenRef.current = gsap.to(proxy, {
       p: target,
-      duration: target === 1 ? 1.05 : 0.78,
+      duration: target === 1 ? 1.08 : 0.78,
       ease: 'power3.inOut',
       onUpdate: () => applyProgress(proxy.p),
     });
@@ -176,9 +252,9 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
     >
       <CinematicLighting variant="paper-lamp" />
 
-      {/* Bottom Standing Brass-Marigold Pillars */}
-      <StandingDiyaPillar className="hidden sm:block absolute bottom-2 left-4 md:left-10 z-[5]" />
-      <StandingDiyaPillar className="hidden sm:block absolute bottom-2 right-4 md:right-10 z-[5]" flip />
+      {/* Bottom Standing Brass-Marigold Pillars (Desktop Only to Preserve Mobile Cleanliness) */}
+      <StandingDiyaPillar className="hidden lg:block absolute bottom-2 left-4 md:left-10 z-[5]" />
+      <StandingDiyaPillar className="hidden lg:block absolute bottom-2 right-4 md:right-10 z-[5]" flip />
 
       <div className="relative z-10 max-w-4xl mx-auto">
         <SectionHeader
@@ -187,12 +263,12 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
           tone="on-ivory"
         />
 
-        {/* Shared Relative Fixed-Layout Stage — Zero Layout Reflow During Scroll */}
-        <div className="relative mt-8 min-h-[340px]">
-          {/* LAYER A: Sealed Maroon Stitched Lifafa (Top-Centered Overlay that Folds Shut on Opposite Scroll) */}
+        {/* Dynamic Tap-Triggered Container: Collapses Completely When Closed (Zero Blank Space) */}
+        <div className="relative mt-6 sm:mt-8 flex flex-col items-center">
+          {/* LAYER A: Sealed Maroon Stitched Lifafa (Tap/Click Only) */}
           <div
             ref={envelopeStageRef}
-            className="absolute left-1/2 top-2 z-20 flex flex-col items-center w-full max-w-[460px] will-change-transform"
+            className="relative z-20 flex flex-col items-center w-full max-w-[460px] will-change-transform"
           >
             <SpecularFoilCard enabled={perf.enableSpecularFoil} className="rounded-2xl">
               <button
@@ -389,15 +465,16 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
               </button>
             </SpecularFoilCard>
 
-            <p className="mt-5 font-gu-sans text-xs sm:text-sm text-[#8B101A] font-medium text-center">
+            <p className="mt-4 sm:mt-5 font-gu-sans text-xs sm:text-sm text-[#8B101A] font-medium text-center px-3">
               {lang === 'gu'
-                ? 'સ્ક્રોલ કરો અથવા કંકોત્રી ખોલવા અહીં સ્પર્શ કરો ↓'
-                : 'Scroll down or tap the seal to unroll the Sandesh Kankotri ↓'}
+                ? 'કંકોત્રી ખોલવા અહીં સ્પર્શ કરો ↓'
+                : 'Tap the seal above to unroll the Sandesh Kankotri ↓'}
             </p>
           </div>
 
-          {/* LAYER B: GPU-Composited Royal Gujarati Sandesh Scroll (Zero Layout Thrash) */}
-          <div ref={scrollStageRef} className="relative z-10 w-full will-change-transform">
+          {/* LAYER B: Collapsible Royal Gujarati Sandesh Scroll Container */}
+          <div ref={scrollCollapseRef} className="w-full">
+            <div ref={scrollStageRef} className="relative z-10 w-full will-change-transform">
             <RoyalSandeshScroll
               ref={sandeshRef}
               sealLabel={lang === 'gu' ? 'આ·પ' : 'A·P'}
@@ -475,13 +552,13 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
               </div>
 
               {/* Primary Memories Jump CTA + Close Kankotri Toggle */}
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={() =>
                     document.getElementById('memories')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
-                  className="cursor-pointer inline-flex items-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full bg-gradient-to-r from-[#780D18] via-[#8B101A] to-[#650C15] text-[#FAF5E8] border border-[#DCC18A]/75 font-gu-sans text-xs sm:text-sm font-semibold shadow-[0_8px_20px_rgba(73,12,20,0.3)] transition-transform duration-200 hover:-translate-y-0.5"
+                  className="cursor-pointer inline-flex items-center justify-center gap-2 min-h-[44px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-[#780D18] via-[#8B101A] to-[#650C15] text-[#FAF5E8] border border-[#DCC18A]/75 font-gu-sans text-xs sm:text-sm font-semibold shadow-[0_8px_20px_rgba(73,12,20,0.3)] transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span>{lang === 'gu' ? 'અમારી યાદો અને આગળ જુઓ' : 'Explore Memories & Venue'}</span>
                   <ArrowRight className="w-4 h-4 text-[#E8C77B]" aria-hidden="true" />
@@ -491,7 +568,7 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
                   <button
                     type="button"
                     onClick={() => animateToTarget(0)}
-                    className="cursor-pointer inline-flex items-center gap-1.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF5E8] text-[#8B101A] border border-[#C5A05A] font-gu-sans text-xs sm:text-sm font-medium transition-colors duration-200 hover:bg-[#8B101A] hover:text-[#FAF5E8]"
+                    className="cursor-pointer inline-flex items-center justify-center gap-1.5 min-h-[44px] w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#FAF5E8] text-[#8B101A] border border-[#C5A05A] font-gu-sans text-xs sm:text-sm font-medium transition-colors duration-200 hover:bg-[#8B101A] hover:text-[#FAF5E8]"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                     <span>{kankotriLetter.closeLabel[lang]}</span>
@@ -499,6 +576,7 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
                 )}
               </div>
             </RoyalSandeshScroll>
+            </div>
           </div>
         </div>
       </div>

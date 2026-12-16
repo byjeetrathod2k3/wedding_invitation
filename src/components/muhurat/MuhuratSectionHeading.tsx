@@ -10,7 +10,7 @@ export const MuhuratSectionHeading: React.FC<MuhuratSectionHeadingProps> = ({
   heading,
 }) => {
   return (
-    <header className="muhurat-heading flex flex-col items-center text-center mb-9 sm:mb-12">
+    <header className="muhurat-heading flex flex-col items-center text-center mb-8 sm:mb-11">
       {/* Top Minimal Golden Lotus Crest */}
       <div className="flex items-center justify-center gap-3 w-44 sm:w-56 mb-2.5" aria-hidden="true">
         <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C99B48]/85 muhurat-line-draw" />

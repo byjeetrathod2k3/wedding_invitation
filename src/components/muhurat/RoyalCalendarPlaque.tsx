@@ -23,7 +23,7 @@ export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }
       : mainDayCard.weekday.en.split('·')[1]?.trim() || '6:30 PM IST (Hasta Melap)';
 
   return (
-    <div className="muhurat-plaque relative w-full max-w-[270px] sm:max-w-[310px] md:max-w-[330px] lg:max-w-[348px] mx-auto">
+    <div className="muhurat-plaque relative w-full max-w-[318px] sm:max-w-[332px] lg:max-w-[348px] mx-auto">
       {/* Controlled warm golden ambient halo behind plaque */}
       <div
         className="pointer-events-none absolute -inset-4 rounded-[3rem] blur-2xl opacity-30"
