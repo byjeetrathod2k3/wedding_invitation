@@ -1,0 +1,48 @@
+:root {
+  /* Unified Royal Gujarati Heritage Palette */
+  --color-royal-ivory: #FBF6EB;
+  --color-warm-cream: #F4EADB;
+  --color-soft-parchment: #FFF9EF;
+  --color-royal-maroon: #781E25;
+  --color-deep-burgundy: #48070E;
+  --color-antique-gold: #B89452;
+  --color-champagne-gold: #E5C578;
+  --color-metallic-highlight: #FFF1C6;
+  --color-botanical-green: #687A4C;
+  --color-primary-text: #38271F;
+  --color-muted-text: #756456;
+
+  /* Backward-compatible semantic aliases */
+  --color-royal-red: #8B101A;
+  --color-deep-maroon: #650C15;
+  --color-rich-burgundy: #490C14;
+  --color-warm-ivory: #FBF6EB;
+  --color-cream-paper: #F4EADB;
+  --color-sandstone-beige: #E8D9B9;
+  --color-dark-brown: #38271F;
+  --color-ink-soft: #756456;
+  --color-marigold: #D98218;
+  --color-haldi: #E5A93B;
+
+  /* Typography */
+  --font-gu-serif: 'Noto Serif Gujarati', 'Rasa', Georgia, serif;
+  --font-gu-display: 'Rasa', 'Noto Serif Gujarati', Georgia, serif;
+  --font-gu-sans: 'Noto Sans Gujarati', system-ui, sans-serif;
+  --font-en-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-en-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-en-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+
+  /* Elevation & Motion */
+  --shadow-heritage-card: 0 22px 54px rgba(56, 39, 31, 0.12);
+  --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-decor: 5;
+  --z-content: 10;
+  --z-sticky-nav: 30;
+  --z-controls: 40;
+  --z-curtain: 60;
+  --z-modal: 80;
+}

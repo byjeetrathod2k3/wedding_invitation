@@ -1,0 +1,828 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: var(--color-warm-ivory);
+    color: var(--color-dark-brown);
+    font-family: var(--font-gu-serif);
+    overflow-x: clip;
+  }
+
+  /* Deterministic pre-paint Hero initial state (prevents visible->hidden->visible FOUC before GSAP runs) */
+  @media (prefers-reduced-motion: no-preference) {
+    html.has-js [data-hero-pending='true'] [data-hero-item] {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Never distort Gujarati script with artificial tracking */
+  :lang(gu),
+  .font-gu-serif,
+  .font-gu-display,
+  .font-gu-sans {
+    letter-spacing: 0 !important;
+  }
+}
+
+.font-gu-serif {
+  font-family: var(--font-gu-serif);
+}
+
+.font-gu-display {
+  font-family: var(--font-gu-display);
+}
+
+.font-gu-sans {
+  font-family: var(--font-gu-sans);
+}
+
+.font-en-serif {
+  font-family: var(--font-en-serif);
+}
+
+.font-en-display {
+  font-family: var(--font-en-display);
+}
+
+.font-en-script {
+  font-family: var(--font-en-script);
+}
+
+/* Subtle handmade paper texture overlay (CSS-only radial grain + woven fibers) */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(197, 160, 90, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(53, 35, 28, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 15px 15px;
+  background-position: 0 0, 7px 11px;
+}
+
+.maroon-velvet {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(139, 16, 26, 0.92) 0%, rgba(101, 12, 21, 0.98) 55%, #490C14 100%);
+}
+
+/* Royal gold text highlight without tacky neon */
+.text-gold-foil {
+  color: var(--color-champagne-gold);
+  text-shadow: 0 1px 14px rgba(197, 160, 90, 0.25);
+}
+
+/* 3D perspective for interactive envelopes */
+.envelope-stage {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Gentle swaying animation for hanging brass diyas */
+@keyframes diya-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.08) scaleX(0.94);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.95) scaleX(1.04);
+    opacity: 0.88;
+  }
+}
+
+@keyframes mandala-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mandala-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes mandala-core-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes toran-sway {
+  0%, 100% {
+    transform: rotate(-0.6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(0.6deg) translateY(2px);
+  }
+}
+
+@keyframes flame-bloom {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.95;
+  }
+}
+
+@keyframes hand-tap {
+  0%, 100% {
+    transform: translate3d(6px, 6px, 0) scale(1) rotate(-8deg);
+    opacity: 0.55;
+  }
+  35% {
+    transform: translate3d(0px, 0px, 0) scale(0.92) rotate(-14deg);
+    opacity: 0.82;
+  }
+  55% {
+    transform: translate3d(2px, 2px, 0) scale(0.98) rotate(-10deg);
+    opacity: 0.72;
+  }
+  75% {
+    transform: translate3d(0px, 0px, 0) scale(0.92) rotate(-14deg);
+    opacity: 0.82;
+  }
+}
+
+@keyframes tap-ripple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+  70%, 100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(38px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-diya-sway {
+  transform-origin: top center;
+  animation: diya-sway 5.8s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: bottom center;
+  animation: flame-flicker 2.2s ease-in-out infinite;
+}
+
+.animate-mandala-slow {
+  animation: mandala-spin 95s linear infinite;
+}
+
+.animate-mandala-outer {
+  transform-box: view-box;
+  transform-origin: center;
+  will-change: transform;
+  animation: mandala-spin 58s linear infinite;
+}
+
+.animate-mandala-mid {
+  transform-box: view-box;
+  transform-origin: center;
+  will-change: transform;
+  animation: mandala-spin-reverse 40s linear infinite;
+}
+
+.animate-mandala-inner {
+  transform-box: view-box;
+  transform-origin: center;
+  will-change: transform;
+  animation: mandala-spin 26s linear infinite;
+}
+
+.animate-mandala-core {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: mandala-core-pulse 5.2s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3.8s ease-in-out infinite;
+}
+
+.animate-toran-sway {
+  transform-origin: top center;
+  animation: toran-sway 6.5s ease-in-out infinite;
+}
+
+@keyframes garland-pendulum-left {
+  0%, 100% {
+    transform: rotate(-0.85deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.95deg) translate3d(0, 1px, 0);
+  }
+}
+
+@keyframes garland-pendulum-right {
+  0%, 100% {
+    transform: rotate(0.85deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-0.95deg) translate3d(0, 1px, 0);
+  }
+}
+
+@keyframes arch-gold-glint {
+  0%, 100% {
+    background-position: -140% 0%;
+  }
+  50% {
+    background-position: 220% 0%;
+  }
+}
+
+.animate-garland-sway-left {
+  animation: garland-pendulum-left 6.4s ease-in-out infinite;
+}
+
+.animate-garland-sway-right {
+  animation: garland-pendulum-right 7.1s ease-in-out infinite;
+}
+
+.animate-arch-glint {
+  background: linear-gradient(
+    118deg,
+    transparent 34%,
+    rgba(255, 241, 198, 0.36) 49%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 241, 198, 0.30) 51.5%,
+    transparent 66%
+  );
+  background-size: 240% 100%;
+  animation: arch-gold-glint 10.5s ease-in-out infinite;
+}
+
+@keyframes lantern-pendulum-left {
+  0%, 100% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+}
+
+@keyframes lantern-pendulum-right {
+  0%, 100% {
+    transform: rotate(1.35deg);
+  }
+  50% {
+    transform: rotate(-1.35deg);
+  }
+}
+
+@keyframes jasmine-breeze-left {
+  0%, 100% {
+    transform: rotate(-0.45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.55deg) translate3d(1px, 1px, 0);
+  }
+}
+
+@keyframes jasmine-breeze-right {
+  0%, 100% {
+    transform: rotate(0.45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-0.55deg) translate3d(-1px, 1px, 0);
+  }
+}
+
+.animate-lantern-sway-left {
+  animation: lantern-pendulum-left 6.8s ease-in-out infinite;
+}
+
+.animate-lantern-sway-right {
+  animation: lantern-pendulum-right 7.6s ease-in-out infinite;
+}
+
+.animate-jasmine-breeze-left {
+  animation: jasmine-breeze-left 8.2s ease-in-out infinite;
+}
+
+.animate-jasmine-breeze-right {
+  animation: jasmine-breeze-right 8.8s ease-in-out infinite;
+}
+
+[data-paused='true'] {
+  animation-play-state: paused !important;
+}
+
+.animate-flame-bloom {
+  animation: flame-bloom 2.6s ease-in-out infinite;
+}
+
+.animate-hand-tap {
+  animation: hand-tap 2.2s ease-in-out infinite;
+}
+
+.animate-tap-ripple {
+  animation: tap-ripple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes muhurat-digit {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-muhurat-digit {
+  animation: muhurat-digit 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heritage-gold-orbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: calc(var(--orbit-perimeter, 1600) * -1);
+  }
+}
+
+.animate-heritage-gold-orbit {
+  animation: heritage-gold-orbit 10s linear infinite;
+}
+
+@keyframes gold-travel {
+  0% {
+    background-position: -120% 0%;
+  }
+  100% {
+    background-position: 220% 0%;
+  }
+}
+
+.envelope-gold-sheen {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(246, 226, 166, 0.34) 48%,
+    rgba(255, 250, 232, 0.52) 50%,
+    rgba(246, 226, 166, 0.25) 54%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: gold-travel 6.5s ease-in-out infinite;
+}
+
+.envelope-inner-lining {
+  background-color: #7a0d17;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(235, 198, 120, 0.22), rgba(55, 5, 11, 0.85)),
+    repeating-linear-gradient(
+      45deg,
+      rgba(220, 193, 138, 0.12) 0px,
+      rgba(220, 193, 138, 0.12) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(220, 193, 138, 0.12) 0px,
+      rgba(220, 193, 138, 0.12) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* Accessible focus visible rings */
+:focus-visible {
+  outline: 2px solid var(--color-antique-gold);
+  outline-offset: 3px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-diya-sway,
+  .animate-flame,
+  .animate-mandala-slow,
+  .animate-mandala-outer,
+  .animate-mandala-mid,
+  .animate-mandala-inner,
+  .animate-mandala-core,
+  .animate-float-gentle,
+  .animate-toran-sway,
+  .animate-garland-sway-left,
+  .animate-garland-sway-right,
+  .animate-lantern-sway-left,
+  .animate-lantern-sway-right,
+  .animate-jasmine-breeze-left,
+  .animate-jasmine-breeze-right,
+  .animate-arch-glint,
+  .animate-flame-bloom,
+  .animate-hand-tap,
+  .animate-tap-ripple,
+  .envelope-gold-sheen {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   Royal Lifafa -> Old Sandesh Parchment Scroll (Section 08 Kankotri)
+   Turned walnut spindle ends, sculpted gold spear finials, crimson Latkan
+   tassels, torn-edge paper roll sleeves, and embossed 4-corner gold filigree.
+   ============================================================================ */
+
+.sandesh-scroll-wrap {
+  position: relative;
+  width: min(100%, 840px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.sandesh-roller {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  will-change: transform;
+}
+
+.sandesh-finial {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sandesh-finial-cone {
+  width: clamp(11px, 2.8vw, 28px);
+  height: clamp(19px, 3.2vw, 30px);
+  background: linear-gradient(
+    180deg,
+    #78531b 0%,
+    #f2d896 28%,
+    #fff7dd 44%,
+    #c69b4b 70%,
+    #583b10 100%
+  );
+  border: 1px solid rgba(90, 62, 18, 0.78);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.sandesh-finial-cone.left {
+  clip-path: polygon(0% 50%, 100% 6%, 100% 94%);
+  border-radius: 3px;
+}
+
+.sandesh-finial-cone.right {
+  clip-path: polygon(100% 50%, 0% 6%, 0% 94%);
+  border-radius: 3px;
+}
+
+.sandesh-finial-ring {
+  width: clamp(5px, 1.2vw, 13px);
+  height: clamp(23px, 4vw, 37px);
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    #6c4a16 0%,
+    #edd089 28%,
+    #fff6da 46%,
+    #b1843b 74%,
+    #4c320c 100%
+  );
+  border: 1px solid rgba(82, 56, 14, 0.8);
+  box-shadow: inset 0 0 2px rgba(255, 252, 232, 0.6);
+}
+
+.sandesh-walnut-shaft {
+  width: clamp(7px, 2vw, 24px);
+  height: clamp(15px, 2.6vw, 23px);
+  background-color: #4c2819;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(38, 20, 12, 0.84) 0%,
+      rgba(106, 61, 40, 0.68) 28%,
+      rgba(140, 87, 60, 0.52) 44%,
+      rgba(76, 40, 25, 0.76) 72%,
+      rgba(28, 13, 7, 0.9) 100%
+    ),
+    url('/assets/textures/walnut-wood-grain.webp');
+  background-size: cover;
+  border-block: 1px solid rgba(24, 12, 6, 0.85);
+}
+
+.sandesh-paper-sleeve {
+  position: relative;
+  flex: 1;
+  height: clamp(24px, 3.6vw, 34px);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #dcccb2 0%,
+    #faf5e8 20%,
+    #fffdf8 40%,
+    #f3e9d2 65%,
+    #d2be98 88%,
+    #9f8558 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(132, 102, 52, 0.72);
+  box-shadow:
+    0 8px 18px rgba(53, 35, 28, 0.25),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+}
+
+.sandesh-roller-top .sandesh-paper-sleeve {
+  height: clamp(28px, 4vw, 38px);
+  background: linear-gradient(
+    180deg,
+    #a81c2c 0%,
+    #7e0c18 46%,
+    #52060d 84%,
+    #360307 100%
+  );
+  border-top: 1px solid rgba(243, 218, 152, 0.72);
+  border-bottom: 1.5px solid rgba(197, 160, 90, 0.85);
+  box-shadow:
+    0 10px 22px rgba(42, 6, 10, 0.34),
+    inset 0 2px 4px rgba(255, 224, 178, 0.28);
+}
+
+.sandesh-roller-top .sandesh-paper-sleeve::after {
+  content: '';
+  position: absolute;
+  inset: 5px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(243, 218, 152, 0.42);
+  pointer-events: none;
+}
+
+.sandesh-sleeve-notch {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  background: linear-gradient(90deg, rgba(160, 130, 84, 0.45), transparent);
+}
+
+.sandesh-sleeve-notch.left {
+  left: 6px;
+  clip-path: polygon(0 0, 100% 25%, 35% 55%, 100% 80%, 0 100%);
+}
+
+.sandesh-sleeve-notch.right {
+  right: 6px;
+  background: linear-gradient(270deg, rgba(160, 130, 84, 0.45), transparent);
+  clip-path: polygon(100% 0, 0 25%, 65% 55%, 0 80%, 100% 100%);
+}
+
+/* Hanging Crimson Silk Latkan Tassels on Top Walnut Spindle */
+.sandesh-latkan {
+  position: absolute;
+  top: 76%;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.sandesh-latkan.latkan-left {
+  left: clamp(15px, 2.9vw, 30px);
+}
+
+.sandesh-latkan.latkan-right {
+  right: clamp(15px, 2.9vw, 30px);
+}
+
+.sandesh-latkan-cord {
+  width: 2px;
+  height: 7px;
+  background: #b59352;
+}
+
+.sandesh-latkan-diamond {
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #f3da98 0%, #ba8f40 60%, #78531b 100%);
+  border: 1px solid rgba(90, 62, 18, 0.7);
+  transform: rotate(45deg);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.sandesh-latkan-bead {
+  margin-top: 2px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4cf, #b58d3d 65%, #694916 100%);
+}
+
+.sandesh-latkan-cap {
+  width: 8px;
+  height: 5px;
+  border-radius: 4px 4px 1px 1px;
+  background: #9d7530;
+}
+
+.sandesh-latkan-tassel {
+  width: 7px;
+  height: clamp(18px, 3vw, 30px);
+  background: linear-gradient(90deg, #681220 0%, #b82534 45%, #7c1423 100%);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 72% 84%, 50% 100%, 28% 84%, 0% 100%);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+
+/* Unrolling Royal Ivory Handmade Cotton Parchment Sheet */
+.sandesh-sheet {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - clamp(24px, 6.4vw, 88px));
+  margin-top: -6px;
+  margin-bottom: -6px;
+  overflow: hidden;
+  border-inline: 1.5px solid rgba(197, 160, 90, 0.82);
+  background-color: #fbf2dd;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 252, 244, 0.94) 0%, rgba(249, 238, 212, 0.90) 64%, rgba(238, 220, 184, 0.95) 100%),
+    url('/assets/textures/bridal-white-cotton-paper.webp');
+  background-size: cover;
+  box-shadow:
+    0 22px 44px rgba(53, 35, 28, 0.2),
+    inset 16px 0 26px -14px rgba(101, 12, 21, 0.14),
+    inset -16px 0 26px -14px rgba(101, 12, 21, 0.14);
+  color: #35231c;
+  text-align: center;
+  will-change: clip-path;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 3px, #000 calc(100% - 3px), transparent 100%);
+}
+
+.sandesh-curl-shadow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sandesh-curl-shadow.top {
+  top: 0;
+  background: linear-gradient(180deg, rgba(73, 12, 20, 0.22) 0%, rgba(168, 134, 72, 0.08) 55%, transparent 100%);
+}
+
+.sandesh-curl-shadow.bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(73, 12, 20, 0.22) 0%, rgba(168, 134, 72, 0.08) 55%, transparent 100%);
+}
+
+.sandesh-inner {
+  position: relative;
+  margin: clamp(5px, 1.4vw, 14px);
+  padding: clamp(0.95rem, 2.5vw, 1.85rem) clamp(0.75rem, 2.8vw, 2.15rem);
+  border: 1.5px solid rgba(197, 160, 90, 0.65);
+  box-shadow: inset 0 0 0 4px rgba(255, 253, 248, 0.8), inset 0 0 0 5px rgba(139, 16, 26, 0.14);
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.sandesh-corner {
+  position: absolute;
+  width: clamp(30px, 5vw, 48px);
+  height: clamp(30px, 5vw, 48px);
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.sandesh-corner.corner-tl { top: 4px; left: 4px; }
+.sandesh-corner.corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.sandesh-corner.corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.sandesh-corner.corner-br { bottom: 4px; right: 4px; transform: scale(-1); }
+
+.sandesh-wax-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 34% 30%, #ac1a28 0%, #8b101a 58%, #490c14 100%);
+  border: 1.5px solid #dec07c;
+  box-shadow: 0 4px 12px rgba(73, 12, 20, 0.38), inset 0 1px 2px rgba(255, 240, 230, 0.45);
+  color: #faf5e8;
+}
+
+/* Reusable upright Cormorant Garamond editorial serif ampersand for couple-name lockups */
+.wedding-ampersand {
+  display: inline-block;
+  font-family: var(--font-en-serif);
+  font-style: normal;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: 0 !important;
+  line-height: 1;
+  vertical-align: baseline;
+  transform: translateY(0);
+  text-shadow: none;
+}
+
+.wedding-ampersand--display,
+.wedding-ampersand--inline {
+  font-size: 0.88em;
+}
+
+.wedding-ampersand--compact {
+  font-size: 0.85em;
+}
+
+.wedding-ampersand--spaced {
+  margin-inline: 0.24em;
+  padding-inline: 0.02em;
+}
+
+.wedding-ampersand--on-dark {
+  color: #D4AF67;
+}
+
+.wedding-ampersand--on-ivory {
+  color: #A67C38;
+}
+
+
