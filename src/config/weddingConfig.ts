@@ -184,15 +184,15 @@ export const weddingConfig = {
     groomSide: {
       heading: { gu: 'આંકોલિયા પરિવાર', en: 'Ankolia Family' },
       badge: { gu: 'વર પક્ષ', en: "Groom's Family" },
-      village: { gu: 'ગામ અમરાપુર-ધાનાણી · સાઉથ બોપલ, અમદાવાદ', en: 'Amrapur-Dhanani · South Bopal, Ahmedabad' },
+      village: { gu: 'ગામ અમરાપુર-ધાનાણી (હાલ અમદાવાદ)', en: 'Amrapur-Dhanani (Presently Ahmedabad)' },
       members: [
         {
-          role: { gu: 'દાદા-દાદી', en: 'Grandparents' },
-          name: { gu: 'ગોરધનદાદા તથા ભાનુબા આંકોલિયા', en: 'Shri Gordhandada & Smt. Bhanuba Ankolia' },
+          role: { gu: 'માતાશ્રી', en: 'Mother' },
+          name: { gu: 'અ.સૌ. કુંદનબેન નવનીતભાઈ આંકોલિયા', en: 'Smt. Kundanben Navnitbhai Ankolia' },
         },
         {
-          role: { gu: 'માતા-પિતા', en: 'Parents' },
-          name: { gu: 'અ.સૌ. કુંદનબેન તથા નવનીતભાઈ આંકોલિયા', en: 'Smt. Kundanben & Shri Navnitbhai Ankolia' },
+          role: { gu: 'પિતાશ્રી', en: 'Father' },
+          name: { gu: 'શ્રી નવનીતભાઈ ગોરધનભાઈ આંકોલિયા', en: 'Shri Navnitbhai Gordhanbhai Ankolia' },
         },
       ] as FamilyMemberLine[],
     },
@@ -471,12 +471,6 @@ export const weddingConfig = {
       mobileMp4: '/assets/videos/hero-palace-mobile.mp4',
       desktopPoster: '/assets/videos/hero-palace-desktop-poster.webp',
       mobilePoster: '/assets/videos/hero-palace-mobile-poster.webp',
-    },
-    gardenFilm: {
-      desktopMp4: '/assets/videos/garden-sanctuary-desktop.mp4',
-      mobileMp4: '/assets/videos/garden-sanctuary-mobile.mp4',
-      desktopPoster: '/assets/videos/garden-sanctuary-desktop-poster.webp',
-      mobilePoster: '/assets/videos/garden-sanctuary-mobile-poster.webp',
     },
   },
   venue: {
