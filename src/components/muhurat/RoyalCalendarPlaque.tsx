@@ -9,7 +9,7 @@ interface RoyalCalendarPlaqueProps {
  * Heritage Gujarati architectural wedding date plaque matching the cusped-arch
  * cream handmade paper aesthetic with live verified wedding date metadata.
  */
-export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }) => {
+export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = React.memo(({ lang }) => {
   const { mainDayCard, vikramSamvat } = weddingConfig;
 
   const weekdayOnly =
@@ -23,13 +23,16 @@ export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }
       : mainDayCard.weekday.en.split('·')[1]?.trim() || '6:30 PM IST (Hasta Melap)';
 
   return (
-    <div className="muhurat-plaque relative w-full max-w-[318px] sm:max-w-[332px] lg:max-w-[348px] mx-auto">
-      {/* Controlled warm golden ambient halo behind plaque */}
+    <div
+      className="muhurat-plaque relative w-full max-w-[318px] sm:max-w-[336px] lg:max-w-[356px] mx-auto"
+      style={{ colorScheme: 'only light', forcedColorAdjust: 'none' }}
+    >
+      {/* Lightweight zero-blur radial ambient glow behind plaque */}
       <div
-        className="pointer-events-none absolute -inset-4 rounded-[3rem] blur-2xl opacity-30"
+        className="pointer-events-none absolute -inset-8 opacity-45"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(232, 199, 123, 0.42), transparent 72%)',
+            'radial-gradient(ellipse 68% 64% at 50% 48%, rgba(232, 199, 123, 0.24) 0%, rgba(232, 199, 123, 0) 74%)',
         }}
         aria-hidden="true"
       />
@@ -39,7 +42,8 @@ export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }
         <svg
           viewBox="0 0 340 420"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_26px_54px_rgba(18,2,4,0.62)]"
+          className="pointer-events-none absolute inset-0 w-full h-full"
+          style={{ filter: 'drop-shadow(0 20px 38px rgba(18, 2, 4, 0.56))', colorScheme: 'only light' }}
           fill="none"
           aria-hidden="true"
         >
@@ -150,8 +154,8 @@ export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }
           </p>
 
           {/* Compact January 2027 Interactive Date Grid with Hand-Drawn Golden Halo onto 28–29 */}
-          <div className="muhurat-plaque-item relative mt-3 w-full max-w-[244px] rounded-xl border border-[#C99B48]/45 bg-[#FFFDF8]/85 px-3 py-2.5 shadow-[inset_0_1px_6px_rgba(197,160,90,0.08)]">
-            <div className="grid grid-cols-7 gap-0.5 border-b border-[#C99B48]/25 pb-1.5 mb-1.5 text-[9.5px] font-gu-sans font-bold text-[#8C6429]">
+          <div className="muhurat-plaque-item relative mt-3 w-full max-w-[258px] rounded-xl border border-[#C99B48]/45 bg-[#FFFDF8]/90 px-3 py-2.5 shadow-[inset_0_1px_6px_rgba(197,160,90,0.08)]">
+            <div className="grid grid-cols-7 gap-0.5 border-b border-[#C99B48]/25 pb-1.5 mb-1.5 text-[10px] font-gu-sans font-bold text-[#8C6429]">
               {(lang === 'gu'
                 ? ['ર', 'સો', 'મં', 'બુ', 'ગુ', 'શુ', 'શ']
                 : ['S', 'M', 'T', 'W', 'T', 'F', 'S']
@@ -255,4 +259,5 @@ export const RoyalCalendarPlaque: React.FC<RoyalCalendarPlaqueProps> = ({ lang }
       </div>
     </div>
   );
-};
+});
+RoyalCalendarPlaque.displayName = 'RoyalCalendarPlaque';

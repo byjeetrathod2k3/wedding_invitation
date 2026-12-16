@@ -11,7 +11,7 @@ interface MuhuratDecorationsProps {
  * - Soft radial royal maroon lighting over deep burgundy edges
  * - Subtle edge-anchored mandalas + lower brass jasmine & rose-petal bowls + perspective floor rangoli
  */
-export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
+export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = React.memo(({
   enableMotion = true,
 }) => {
   return (
@@ -38,7 +38,7 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
         }}
       />
 
-      {/* Left & Right Subtle Edge Mandalas (cleanly pushed off upper corners, toned down on mobile) */}
+      {/* Left & Right Subtle Edge Mandalas (viewport-gated rotation) */}
       <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 opacity-40 md:opacity-60">
         <MandalaSvg
           variant="on-maroon"
@@ -83,7 +83,7 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
       </div>
 
       {/* Bottom-Left Brass Jasmine Bowl & Loose Blooms */}
-      <div className="muhurat-floor-decor absolute -bottom-2 -left-4 sm:left-2 lg:left-6 w-[108px] sm:w-[155px] md:w-[185px] lg:w-[225px] z-[4]">
+      <div className="muhurat-floor-decor absolute bottom-1 sm:bottom-2 -left-3 sm:left-3 lg:left-8 w-[104px] sm:w-[148px] md:w-[178px] lg:w-[210px] z-[4]">
         <picture>
           <source type="image/webp" srcSet="/assets/ornaments/muhurat-bowl-jasmine.webp" />
           <img
@@ -91,13 +91,13 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-auto drop-shadow-[0_14px_26px_rgba(20,2,5,0.72)]"
+            className="w-full h-auto drop-shadow-[0_10px_20px_rgba(20,2,5,0.68)]"
           />
         </picture>
       </div>
 
       {/* Bottom-Right Brass Rose-Petal Bowl & Petals */}
-      <div className="muhurat-floor-decor absolute -bottom-2 -right-4 sm:right-2 lg:right-6 w-[108px] sm:w-[155px] md:w-[185px] lg:w-[225px] z-[4]">
+      <div className="muhurat-floor-decor absolute bottom-1 sm:bottom-2 -right-3 sm:right-3 lg:right-8 w-[104px] sm:w-[148px] md:w-[178px] lg:w-[210px] z-[4]">
         <picture>
           <source type="image/webp" srcSet="/assets/ornaments/muhurat-bowl-petals.webp" />
           <img
@@ -105,7 +105,7 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-auto drop-shadow-[0_14px_26px_rgba(20,2,5,0.72)]"
+            className="w-full h-auto drop-shadow-[0_10px_20px_rgba(20,2,5,0.68)]"
           />
         </picture>
       </div>
@@ -127,4 +127,5 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = ({
       />
     </div>
   );
-};
+});
+MuhuratDecorations.displayName = 'MuhuratDecorations';

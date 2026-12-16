@@ -15,29 +15,13 @@ interface MuhuratMotionOptions {
  */
 export function useMuhuratAnimations(
   sectionRef: RefObject<HTMLElement | null>,
-  { reducedMotion, isLightweight }: MuhuratMotionOptions
+  { reducedMotion, isLightweight: _isLightweight }: MuhuratMotionOptions
 ) {
   useEffect(() => {
     const root = sectionRef.current;
     if (!root || reducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      const strokeTargets = Array.from(
-        root.querySelectorAll<SVGGeometryElement>('.muhurat-plaque-stroke, .muhurat-tile-stroke')
-      );
-
-      if (!isLightweight) {
-        strokeTargets.forEach((path) => {
-          const len = typeof path.getTotalLength === 'function' ? path.getTotalLength() : 0;
-          if (len > 0) {
-            gsap.set(path, {
-              strokeDasharray: len,
-              strokeDashoffset: len,
-            });
-          }
-        });
-      }
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
@@ -128,20 +112,6 @@ export function useMuhuratAnimations(
           0.62
         );
 
-      if (!isLightweight && strokeTargets.length > 0) {
-        tl.to(
-          strokeTargets,
-          {
-            strokeDashoffset: 0,
-            duration: 1.15,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'strokeDasharray,strokeDashoffset',
-          },
-          0.25
-        );
-      }
-
       // Hand-draw golden highlight ring cleanly around Jan 29 & pop the heart badge
       const calTrace = root.querySelector<SVGPathElement>('.muhurat-calendar-trace');
       const calHeart = root.querySelector<SVGSVGElement>('.muhurat-calendar-heart');
@@ -174,5 +144,5 @@ export function useMuhuratAnimations(
     }, root);
 
     return () => ctx.revert();
-  }, [sectionRef, reducedMotion, isLightweight]);
+  }, [sectionRef, reducedMotion]);
 }

@@ -30,6 +30,23 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Guarantee browser dark themes / Android Force-Dark never invert royal ivory or maroon hues */
+  @media (prefers-color-scheme: dark) {
+    :root,
+    html,
+    body,
+    svg,
+    section,
+    footer,
+    button,
+    a,
+    .muhurat-plaque,
+    .sandesh-sheet {
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+    }
+  }
+
   /* Never distort Gujarati script with artificial tracking */
   :lang(gu),
   .font-gu-serif,

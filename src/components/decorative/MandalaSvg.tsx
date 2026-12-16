@@ -13,7 +13,7 @@ interface MandalaSvgProps {
 /**
  * Multi-ring counter-rotating Gujarati mandala with metallic foil gradients and jewel bindis.
  */
-export const MandalaSvg: React.FC<MandalaSvgProps> = ({
+export const MandalaSvg: React.FC<MandalaSvgProps> = React.memo(({
   className = 'w-72 h-72',
   color,
   accentColor,
@@ -229,4 +229,5 @@ export const MandalaSvg: React.FC<MandalaSvgProps> = ({
       </g>
     </svg>
   );
-};
+});
+MandalaSvg.displayName = 'MandalaSvg';

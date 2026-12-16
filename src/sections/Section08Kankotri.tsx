@@ -138,16 +138,14 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
     const envEl = envelopeStageRef.current;
     const colEl = scrollCollapseRef.current;
 
-    if (target === 0 && sectionRef.current) {
-      sectionRef.current.scrollIntoView({
-        behavior: perf.reducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }
-
     manualTweenRef.current?.kill();
+    if (colEl) gsap.killTweensOf(colEl);
+    if (envEl) gsap.killTweensOf(envEl);
 
     if (perf.reducedMotion) {
+      if (target === 0 && sectionRef.current) {
+        sectionRef.current.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
       if (colEl) {
         gsap.set(colEl, {
           height: target === 1 ? 'auto' : 0,
@@ -174,7 +172,7 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
       if (colEl) {
         gsap.set(colEl, { visibility: 'visible', height: 'auto', opacity: 1 });
         const targetScrollH = colEl.getBoundingClientRect().height || scrollStageRef.current?.scrollHeight || 1600;
-        gsap.set(colEl, { height: 0, overflow: 'hidden', opacity: 0 });
+        gsap.set(colEl, { height: 0, overflow: 'hidden', opacity: 0, contain: 'layout style' });
         gsap.to(colEl, {
           height: targetScrollH,
           opacity: 1,
@@ -185,6 +183,7 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
             if (progressRef.current >= 0.95 && scrollCollapseRef.current) {
               scrollCollapseRef.current.style.height = 'auto';
               scrollCollapseRef.current.style.overflow = 'visible';
+              scrollCollapseRef.current.style.contain = 'none';
               ScrollTrigger.refresh();
             }
           },
@@ -199,47 +198,69 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
           ease: 'power2.inOut',
         });
       }
+
+      manualTweenRef.current = gsap.to(proxy, {
+        p: 1,
+        duration: 1.08,
+        ease: 'power3.inOut',
+        onUpdate: () => applyProgress(proxy.p),
+      });
     } else {
+      // Lockless 60fps synchronized scroll-up + collapse so closing never fights browser scroll clamps
+      const startY = window.scrollY;
+      const targetY = sectionRef.current
+        ? Math.max(0, startY + sectionRef.current.getBoundingClientRect().top - 12)
+        : startY;
+      const curH = colEl ? colEl.offsetHeight || scrollStageRef.current?.offsetHeight || 0 : 0;
+
       if (colEl) {
-        const curH = colEl.offsetHeight || scrollStageRef.current?.offsetHeight || 0;
-        gsap.set(colEl, { height: curH, overflow: 'hidden' });
-        gsap.to(colEl, {
-          height: 0,
-          opacity: 0,
-          duration: 0.72,
-          ease: 'power3.inOut',
-          onComplete: () => {
-            if (progressRef.current <= 0.05 && scrollCollapseRef.current) {
-              scrollCollapseRef.current.style.visibility = 'hidden';
-              ScrollTrigger.refresh();
-            }
-          },
-        });
+        gsap.set(colEl, { height: curH, overflow: 'hidden', contain: 'layout style' });
       }
       if (envEl) {
-        gsap.set(envEl, { overflow: 'hidden' });
-        const naturalEnvH = envEl.scrollHeight || 340;
-        gsap.to(envEl, {
-          height: naturalEnvH,
-          duration: 0.56,
-          delay: 0.24,
-          ease: 'power2.out',
-          onComplete: () => {
-            if (progressRef.current <= 0.05 && envelopeStageRef.current) {
-              envelopeStageRef.current.style.height = 'auto';
-              envelopeStageRef.current.style.overflow = 'visible';
-            }
-          },
-        });
+        gsap.set(envEl, { height: 0, overflow: 'hidden' });
       }
-    }
 
-    manualTweenRef.current = gsap.to(proxy, {
-      p: target,
-      duration: target === 1 ? 1.08 : 0.78,
-      ease: 'power3.inOut',
-      onUpdate: () => applyProgress(proxy.p),
-    });
+      const naturalEnvH = envEl ? Math.max(envEl.scrollHeight, 330) : 330;
+      const startP = proxy.p;
+
+      manualTweenRef.current = gsap.to(proxy, {
+        p: 0,
+        duration: 0.86,
+        ease: 'power3.inOut',
+        onUpdate: () => {
+          applyProgress(proxy.p);
+          const norm = startP > 0 ? 1 - proxy.p / startP : 1;
+          if (colEl) {
+            colEl.style.height = `${Math.max(0, curH * (1 - norm)).toFixed(1)}px`;
+            colEl.style.opacity = `${Math.max(0, 1 - norm * 1.15).toFixed(3)}`;
+          }
+          if (envEl) {
+            const envT = clamp01((norm - 0.32) / 0.68);
+            envEl.style.height = `${(naturalEnvH * envT).toFixed(1)}px`;
+          }
+          if (Math.abs(startY - targetY) > 2) {
+            window.scrollTo({ top: startY + (targetY - startY) * norm, behavior: 'auto' });
+          }
+        },
+        onComplete: () => {
+          if (colEl) {
+            colEl.style.height = '0px';
+            colEl.style.opacity = '0';
+            colEl.style.overflow = 'hidden';
+            colEl.style.visibility = 'hidden';
+            colEl.style.contain = 'layout style';
+          }
+          if (envEl) {
+            envEl.style.height = 'auto';
+            envEl.style.overflow = 'visible';
+          }
+          if (Math.abs(window.scrollY - targetY) > 2) {
+            window.scrollTo({ top: targetY, behavior: 'auto' });
+          }
+          ScrollTrigger.refresh();
+        },
+      });
+    }
   };
 
   const { kankotriLetter } = weddingConfig;
