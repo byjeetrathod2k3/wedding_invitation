@@ -124,8 +124,8 @@ export const weddingConfig = {
         en: 'Beloved daughter of Smt. Rashmikaben & Late Shri Vinubhai Jerambhai Ramani',
       },
       bio: {
-        gu: 'પરિવારના સંસ્કાર, સ્નેહ અને વડીલોના આશીર્વાદ સાથે જીવનના આ મંગલ અધ્યાયમાં પગલું માંડવા આતુર ચિ. પલક.',
-        en: 'Stepping into a cherished new chapter of life carrying the warmth, values, and blessings of the Ramani family.',
+        gu: 'શ્રી ગણેશજીની કૃપા, રામાણી પરિવારના ઉમદા સંસ્કાર તથા વડીલોના આશીર્વાદ સાથે નવજીવનના પાવન પંથે શુભ પ્રયાણ કરવા સજ્જ ચિ. પલક.',
+        en: 'Poised to embark on the sacred path of a new life with the grace of Lord Ganesha, the noble values of the Ramani family, and the blessings of elders.',
       },
       portrait: {
         webp: '/assets/portraits/bride-illustration-840.webp',
