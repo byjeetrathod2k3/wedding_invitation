@@ -16,6 +16,7 @@ export const Section07Countdown: React.FC<Section07CountdownProps> = ({ lang }) 
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isInView, setIsInView] = useState(false);
   const perf = usePerformanceTier();
+  const enableMotion = isInView && !perf.reducedMotion && perf.tier !== 'lightweight';
 
   useMuhuratAnimations(sectionRef, {
     reducedMotion: perf.reducedMotion,
@@ -37,27 +38,38 @@ export const Section07Countdown: React.FC<Section07CountdownProps> = ({ lang }) 
     <section
       id="countdown"
       ref={sectionRef}
-      aria-label={lang === 'gu' ? 'શુભ મુહૂર્ત' : 'Shubh Muhurat'}
-      className="relative overflow-x-clip bg-[#48070E] text-[#FFF3D9] pt-12 pb-22 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 px-4 sm:px-8 md:px-12 lg:px-16"
+      aria-label={lang === 'gu' ? 'શુભ લગ્ન મુહૂર્ત' : 'Shubh Lagna Muhurat'}
+      className="relative overflow-x-clip bg-[#48070E] text-[#FFF4DE] pt-10 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-16 px-4 sm:px-8 md:px-12 lg:px-16"
     >
-      {/* Clean Royal Maroon Depth, Viewport-Gated Edge Mandalas & Lower Brass Floral Bowls */}
-      <MuhuratDecorations
-        enableMotion={isInView && !perf.reducedMotion && perf.tier !== 'lightweight'}
-      />
+      {/* Royal Burgundy Vignette, Corner Palace Arches, Swinging Brass Bells, Edge Mandalas & Bottom Trim */}
+      <MuhuratDecorations enableMotion={enableMotion} />
 
-      <div className="relative z-10 max-w-[1220px] mx-auto">
-        <MuhuratSectionHeading
-          subtitle={lang === 'gu' ? 'શુભ ઘડીની પ્રતીક્ષા' : 'Auspicious Wedding Timing'}
-          heading={lang === 'gu' ? 'શુભ મુહૂર્ત' : 'The Wedding Date'}
-        />
-
-        {/* Balanced 2-column Desktop / Tablet Landscape Composition -> Centered Mobile Vertical Stack */}
-        <div className="grid grid-cols-1 md:grid-cols-12 items-center gap-8 sm:gap-11 lg:gap-14 max-w-[1100px] mx-auto">
-          <div className="md:col-span-5 flex justify-center">
-            <RoyalCalendarPlaque lang={lang} />
+      <div className="relative z-10 max-w-[1240px] mx-auto">
+        {/*
+          Responsive 2-column Desktop Architecture -> Dedicated Mobile Sequence:
+          Mobile (<1024px): 1. Golden Lotus & Heading -> 2. Calendar Plaque -> 3. Countdown Tiles & Buttons
+          Desktop (>=1024px): Left (~38%): Calendar Plaque | Right (~62%): Heading + Countdown Tiles + Info + Buttons
+        */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center gap-y-6 lg:gap-y-0 lg:gap-x-10 xl:gap-x-14">
+          {/* Mobile Row 1 / Desktop Right-Col Top */}
+          <div className="order-1 lg:col-start-6 lg:col-span-7 lg:row-start-1 lg:self-end">
+            <MuhuratSectionHeading
+              heading={lang === 'gu' ? 'શુભ લગ્ન મુહૂર્ત' : 'Shubh Lagna Muhurat'}
+              subtitle={
+                lang === 'gu'
+                  ? 'લગ્નનો શ્રેષ્ઠ અને શુભ મુહૂર્તનો પાવન દિવસ...'
+                  : 'Counting down to the auspicious wedding ceremony...'
+              }
+            />
           </div>
 
-          <div className="md:col-span-7 flex flex-col items-center md:items-start">
+          {/* Mobile Row 2 / Desktop Left-Col Full Height Vertically Centered */}
+          <div className="order-2 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-2 flex justify-center">
+            <RoyalCalendarPlaque lang={lang} enableMotion={enableMotion} />
+          </div>
+
+          {/* Mobile Row 3 / Desktop Right-Col Bottom */}
+          <div className="order-3 lg:col-start-6 lg:col-span-7 lg:row-start-2 lg:self-start flex flex-col items-center">
             <LiveWeddingCountdown lang={lang} reducedMotion={perf.reducedMotion} />
             <WeddingDateInformation lang={lang} />
           </div>

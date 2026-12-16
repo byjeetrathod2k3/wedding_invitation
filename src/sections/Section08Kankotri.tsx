@@ -134,6 +134,18 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
     };
   }, [applyProgress]);
 
+  const animateToTargetRef = useRef<(t: 0 | 1) => void>(() => {});
+
+  useEffect(() => {
+    const onOpenCeremonies = () => {
+      if (progressRef.current < 0.9) {
+        animateToTargetRef.current(1);
+      }
+    };
+    window.addEventListener('kankotri:open-ceremonies', onOpenCeremonies);
+    return () => window.removeEventListener('kankotri:open-ceremonies', onOpenCeremonies);
+  }, []);
+
   const animateToTarget = (target: 0 | 1) => {
     const envEl = envelopeStageRef.current;
     const colEl = scrollCollapseRef.current;
@@ -262,6 +274,7 @@ export const Section08Kankotri: React.FC<Section08KankotriProps> = ({ lang }) =>
       });
     }
   };
+  animateToTargetRef.current = animateToTarget;
 
   const { kankotriLetter } = weddingConfig;
 

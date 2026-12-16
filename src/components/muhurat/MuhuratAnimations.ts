@@ -10,8 +10,8 @@ interface MuhuratMotionOptions {
 }
 
 /**
- * Orchestrates 6-stage scroll-triggered reveal for શુભ મુહૂર્ત:
- * Heading -> Plaque + Gold Stroke Draw -> Staggered Countdown Tiles -> Venue & Buttons -> Floor Bowls.
+ * Coordinates 6-stage scroll-triggered reveal for શુભ લગ્ન મુહૂર્ત:
+ * Backdrop Glow -> Plaque -> Title & Lotus Crest -> Countdown Tiles -> Info Row & Dual CTAs.
  */
 export function useMuhuratAnimations(
   sectionRef: RefObject<HTMLElement | null>,
@@ -25,7 +25,7 @@ export function useMuhuratAnimations(
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: root,
-          start: 'top 76%',
+          start: 'top 78%',
           once: true,
         },
         defaults: { ease: 'power3.out' },
@@ -33,88 +33,74 @@ export function useMuhuratAnimations(
 
       tl.from('.muhurat-bg-glow', {
         opacity: 0.35,
-        duration: 0.7,
+        duration: 0.65,
         clearProps: 'opacity',
       })
-        .from(
-          '.muhurat-heading',
-          {
-            opacity: 0,
-            y: 18,
-            duration: 0.7,
-            clearProps: 'transform,opacity',
-          },
-          0.08
-        )
-        .from(
-          '.muhurat-main-title',
-          {
-            yPercent: 40,
-            opacity: 0,
-            duration: 0.75,
-            clearProps: 'transform,opacity',
-          },
-          0.14
-        )
         .from(
           '.muhurat-plaque',
           {
             opacity: 0,
-            y: 26,
-            duration: 0.8,
+            y: 22,
+            duration: 0.78,
             clearProps: 'transform,opacity',
           },
-          0.22
+          0.12
         )
         .from(
           '.muhurat-plaque-item',
           {
             opacity: 0,
-            y: 12,
-            duration: 0.55,
-            stagger: 0.055,
+            y: 10,
+            duration: 0.5,
+            stagger: 0.045,
             clearProps: 'transform,opacity',
           },
-          0.36
+          0.26
+        )
+        .from(
+          '.muhurat-heading',
+          {
+            opacity: 0,
+            y: 16,
+            duration: 0.68,
+            clearProps: 'transform,opacity',
+          },
+          0.18
+        )
+        .from(
+          '.muhurat-main-title',
+          {
+            yPercent: 35,
+            opacity: 0,
+            duration: 0.7,
+            clearProps: 'transform,opacity',
+          },
+          0.24
         )
         .from(
           '.muhurat-tile',
           {
             opacity: 0,
-            y: 20,
+            y: 18,
             scale: 0.96,
-            duration: 0.65,
-            stagger: 0.08,
+            duration: 0.6,
+            stagger: 0.075,
             clearProps: 'transform,opacity',
           },
-          0.42
+          0.36
         )
         .from(
           '.muhurat-fade-item',
           {
             opacity: 0,
             y: 14,
-            duration: 0.65,
-            stagger: 0.09,
+            duration: 0.6,
             clearProps: 'transform,opacity',
           },
-          0.56
-        )
-        .from(
-          '.muhurat-floor-decor',
-          {
-            opacity: 0,
-            y: 16,
-            duration: 0.75,
-            stagger: 0.08,
-            clearProps: 'transform,opacity',
-          },
-          0.62
+          0.5
         );
 
-      // Hand-draw golden highlight ring cleanly around Jan 29 & pop the heart badge
       const calTrace = root.querySelector<SVGPathElement>('.muhurat-calendar-trace');
-      const calHeart = root.querySelector<SVGSVGElement>('.muhurat-calendar-heart');
       if (calTrace && typeof calTrace.getTotalLength === 'function') {
         const len = calTrace.getTotalLength();
         gsap.set(calTrace, { strokeDasharray: len, strokeDashoffset: len });
@@ -125,20 +111,7 @@ export function useMuhuratAnimations(
             duration: 0.95,
             ease: 'power2.out',
           },
-          0.6
-        );
-      }
-      if (calHeart) {
-        tl.fromTo(
-          calHeart,
-          { opacity: 0, scale: 0.35, transformOrigin: 'center center' },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.65,
-            ease: 'back.out(1.7)',
-          },
-          1.1
+          0.58
         );
       }
     }, root);

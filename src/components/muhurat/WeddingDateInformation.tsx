@@ -1,64 +1,117 @@
 import React from 'react';
-import { MapPin, ArrowUpRight } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, ArrowRight } from 'lucide-react';
 import { weddingConfig, type Language } from '../../config/weddingConfig';
 
 interface WeddingDateInformationProps {
   lang: Language;
 }
 
+/**
+ * Displays verified wedding date/time/venue info row with delicate vertical gold rules,
+ * centered lotus divider, and side-by-side royal Directions & Event Schedule action pills.
+ */
 export const WeddingDateInformation: React.FC<WeddingDateInformationProps> = ({ lang }) => {
   const { venue } = weddingConfig;
 
-  return (
-    <div className="muhurat-fade-item w-full mt-5 sm:mt-6 flex flex-col items-center md:items-start text-center md:text-left">
-      {/* Verified Date, Tithi Timezone & Venue Summary Line */}
-      <p className="font-gu-sans text-xs sm:text-sm md:text-[15px] text-[#FFF3D9]/90 leading-relaxed">
-        {lang === 'gu'
-          ? 'તા. ૨૯-૦૧-૨૦૨૭, પોષ વદ ૮ (શુક્રવાર · સાંજે ૬:૩૦ IST) | સ્થળ : રંગોલી ફાર્મ, કઠવાડા, અમદાવાદ'
-          : '29 Jan 2027 · 6:30 PM IST · Rangoli Farm, Kathwada, Ahmedabad'}
-      </p>
+  const handleOpenCeremonies = () => {
+    window.dispatchEvent(new CustomEvent('kankotri:open-ceremonies'));
+    const target = document.getElementById('kankotri');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
-      {/* Subtle Lotus Divider Between Info Line & Venue Directions Pill */}
-      <div
-        className="my-3.5 sm:my-4 flex items-center justify-center md:justify-start gap-2.5 w-full max-w-[300px]"
-        aria-hidden="true"
-      >
-        <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#C99B48]/70 to-[#C99B48]" />
-        <svg viewBox="0 0 24 16" className="w-5 h-3.5 text-[#E8C77B] shrink-0" fill="currentColor">
-          <path d="M12 1.5 C13.8 5, 13.8 8.5, 12 11.5 C10.2 8.5, 10.2 5, 12 1.5 Z" />
-          <path d="M10.8 11.5 C7.5 10, 6 7, 6.8 4.2 C9 5.5, 10.2 8, 10.8 11.5 Z" fillOpacity="0.7" />
-          <path d="M13.2 11.5 C16.5 10, 18 7, 17.2 4.2 C15 5.5, 13.8 8, 13.2 11.5 Z" fillOpacity="0.7" />
-        </svg>
-        <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#C99B48]/70 to-[#C99B48]" />
+  return (
+    <div className="muhurat-fade-item w-full mt-6 sm:mt-7 flex flex-col items-center text-center">
+      {/* Structured Info Row with Icons & Thin Vertical Gold Dividers */}
+      <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 sm:gap-x-4 text-[#FFF4DE]/95 font-gu-sans text-xs sm:text-[13.5px] leading-relaxed max-w-[650px]">
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <CalendarDays className="w-3.5 h-3.5 text-[#E5BD65] shrink-0" aria-hidden="true" />
+          <span>
+            {lang === 'gu'
+              ? 'તા. ૨૯-૦૧-૨૦૨૭, પોષ વદ ૮ (શુક્રવાર)'
+              : 'Fri, 29 Jan 2027 (Posh Vad 8)'}
+          </span>
+        </span>
+
+        <span
+          className="hidden sm:inline-block h-3.5 w-[1px] bg-[#E5BD65]/40"
+          aria-hidden="true"
+        />
+
+        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <Clock className="w-3.5 h-3.5 text-[#E5BD65] shrink-0" aria-hidden="true" />
+          <span>{lang === 'gu' ? 'સાંજે ૬:૩૦ (IST)' : '6:30 PM (IST)'}</span>
+        </span>
+
+        <span
+          className="hidden sm:inline-block h-3.5 w-[1px] bg-[#E5BD65]/40"
+          aria-hidden="true"
+        />
+
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-[#E5BD65] shrink-0" aria-hidden="true" />
+          <span>{lang === 'gu' ? 'રંગોલી ફાર્મ, કઠવાડા, અમદાવાદ' : 'Rangoli Farm, Kathwada, Ahmedabad'}</span>
+        </span>
       </div>
 
-      {/* Compact Royal Venue Directions CTA */}
-      <a
-        href={venue.googleMapsDirectionsUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={
-          lang === 'gu'
-            ? 'રંગોલી ફાર્મ — લગ્ન સ્થળનો માર્ગ Google Maps પર જુઓ'
-            : 'Open directions to Rangoli Farm on Google Maps'
-        }
-        className="group relative overflow-hidden cursor-pointer inline-flex items-center justify-center gap-2 min-h-[44px] px-4.5 py-2 rounded-full bg-gradient-to-b from-[#FFF9EE] to-[#F2DFB8] text-[#5B0A12] border border-[#E5C578] font-gu-sans text-xs sm:text-[13px] font-semibold shadow-[0_6px_18px_rgba(20,2,4,0.34),inset_0_1px_0_rgba(255,255,255,0.9)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(20,2,4,0.44)] focus-visible:outline-2 focus-visible:outline-[#FFF1C6]"
+      {/* Subtle Centered Lotus Separator */}
+      <div
+        className="my-4 sm:my-5 flex items-center justify-center gap-3 w-full max-w-[520px]"
+        aria-hidden="true"
       >
-        <span
-          className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-          aria-hidden="true"
-        />
-        <span className="relative z-10 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#781E25]/10 text-[#781E25] shrink-0">
-          <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-        </span>
-        <span className="relative z-10 whitespace-nowrap">
-          {lang === 'gu' ? 'લગ્ન સ્થળ — દિશા નિર્દેશ' : 'Venue Directions'}
-        </span>
-        <ArrowUpRight
-          className="relative z-10 w-3.5 h-3.5 text-[#781E25]/85 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
-          aria-hidden="true"
-        />
-      </a>
+        <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#B88939]/65 to-[#E5BD65]/80" />
+        <svg viewBox="0 0 32 20" className="w-6 h-3.5 text-[#E5BD65] shrink-0" fill="currentColor">
+          <path d="M16 2 C18 6, 18 10, 16 14 C14 10, 14 6, 16 2 Z" />
+          <path d="M14.5 14 C10 12, 8 8, 9 4.5 C12 6.5, 14 9.5, 14.5 14 Z" fillOpacity="0.72" />
+          <path d="M17.5 14 C22 12, 24 8, 23 4.5 C20 6.5, 18 9.5, 17.5 14 Z" fillOpacity="0.72" />
+        </svg>
+        <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#B88939]/65 to-[#E5BD65]/80" />
+      </div>
+
+      {/* Dual Royal Action Buttons */}
+      <div className="flex flex-col xs:flex-row sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+        {/* Primary Embossed Ivory-Gold Venue Directions Pill */}
+        <a
+          href={venue.googleMapsDirectionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative overflow-hidden cursor-pointer inline-flex items-center justify-center gap-2.5 min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-b from-[#FFF7E2] via-[#F9E8BF] to-[#EAC97E] text-[#78101C] border border-[#FFF0BD] font-gu-sans text-[13.5px] sm:text-sm font-bold shadow-[0_8px_22px_rgba(18,2,4,0.45),inset_0_0_0_2px_rgba(184,137,57,0.38)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(18,2,4,0.52)] focus-visible:outline-2 focus-visible:outline-[#FFF0BD]"
+        >
+          <span
+            className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/55 to-transparent"
+            aria-hidden="true"
+          />
+          <MapPin className="relative z-10 w-4 h-4 text-[#78101C] shrink-0" aria-hidden="true" />
+          <span className="relative z-10 whitespace-nowrap">
+            {lang === 'gu' ? 'લગ્ન સ્થળ — દિશા નિર્દેશ' : 'Wedding Venue — Directions'}
+          </span>
+          <ArrowRight
+            className="relative z-10 w-4 h-4 text-[#78101C] transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
+            aria-hidden="true"
+          />
+        </a>
+
+        {/* Secondary Transparent Maroon-Gold Event Schedule Pill */}
+        <button
+          type="button"
+          onClick={handleOpenCeremonies}
+          className="group relative overflow-hidden cursor-pointer inline-flex items-center justify-center gap-2.5 min-h-[46px] w-full sm:w-auto px-6 py-2.5 rounded-full bg-[#48070E]/65 text-[#FFF4DE] border border-[#E5BD65]/80 font-gu-sans text-[13.5px] sm:text-sm font-medium shadow-[0_6px_18px_rgba(18,2,4,0.32)] transition-[transform,background-color,border-color] duration-200 hover:-translate-y-0.5 hover:bg-[#650810] hover:border-[#FFF0BD] focus-visible:outline-2 focus-visible:outline-[#FFF0BD]"
+        >
+          <span
+            className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-[#FFF0BD]/20 to-transparent"
+            aria-hidden="true"
+          />
+          <CalendarDays className="relative z-10 w-4 h-4 text-[#E5BD65] shrink-0" aria-hidden="true" />
+          <span className="relative z-10 whitespace-nowrap">
+            {lang === 'gu' ? 'કાર્યક્રમની વિગત' : 'Event Schedule'}
+          </span>
+          <ArrowRight
+            className="relative z-10 w-4 h-4 text-[#E5BD65] transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
     </div>
   );
 };

@@ -3,79 +3,102 @@ import React from 'react';
 interface MuhuratSectionHeadingProps {
   subtitle: string;
   heading: string;
+  compactTop?: boolean;
 }
 
+/**
+ * Royal golden lotus crest, scrollwork flourishes, champagne-gold Gujarati heading
+ * (`શુભ લગ્ન મુહૂર્ત`), and horizontal hairline-flanked countdown intro.
+ */
 export const MuhuratSectionHeading: React.FC<MuhuratSectionHeadingProps> = ({
   subtitle,
   heading,
 }) => {
   return (
-    <header className="muhurat-heading flex flex-col items-center text-center mb-8 sm:mb-11">
-      {/* Top Minimal Golden Lotus Crest */}
-      <div className="flex items-center justify-center gap-3 w-44 sm:w-56 mb-2.5" aria-hidden="true">
-        <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C99B48]/85 muhurat-line-draw" />
-        <span className="h-1 w-1 rounded-full bg-[#E8C77B]" />
-        <svg viewBox="0 0 48 30" className="w-8 h-5 sm:w-9 sm:h-6 text-[#E8C77B] shrink-0" fill="none">
+    <header className="muhurat-heading flex flex-col items-center text-center mb-5 sm:mb-6 lg:mb-7">
+      {/* Top Golden Lotus Crest Flanked by Delicate Scrollwork Flourishes */}
+      <div className="flex items-center justify-center gap-2 sm:gap-3 w-56 sm:w-72 mb-1.5" aria-hidden="true">
+        <svg viewBox="0 0 88 22" className="w-16 sm:w-20 h-4 text-[#E5BD65] shrink-0" fill="none">
           <path
-            d="M24 3 C27 9, 27 15, 24 21 C21 15, 21 9, 24 3 Z"
-            fill="currentColor"
-            fillOpacity="0.88"
+            d="M4 11 H34 C44 11, 48 4, 54 6.5 C59 9, 54 15, 62 12 C70 9, 76 4, 84 11"
+            stroke="currentColor"
+            strokeWidth="1.05"
+            strokeLinecap="round"
+            strokeOpacity="0.85"
           />
-          <path
-            d="M22.5 21 C16 18.5, 12.5 13, 13.5 7.5 C18 9.5, 21 14, 22.5 21 Z"
-            fill="currentColor"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M25.5 21 C32 18.5, 35.5 13, 34.5 7.5 C30 9.5, 27 14, 25.5 21 Z"
-            fill="currentColor"
-            fillOpacity="0.65"
-          />
-          <path
-            d="M20.5 22 C13 22.5, 7 19, 4 14 C9.5 13.5, 15 16.5, 20.5 22 Z"
-            fill="currentColor"
-            fillOpacity="0.48"
-          />
-          <path
-            d="M27.5 22 C35 22.5, 41 19, 44 14 C38.5 13.5, 33 16.5, 27.5 22 Z"
-            fill="currentColor"
-            fillOpacity="0.48"
-          />
-          <path d="M16 25 C20 23.2, 28 23.2, 32 25" stroke="#E8C77B" strokeWidth="1.2" strokeLinecap="round" />
+          <circle cx="48" cy="14.5" r="1.4" fill="#FFF0BD" fillOpacity="0.8" />
+          <circle cx="71" cy="14" r="1.1" fill="#E5BD65" fillOpacity="0.7" />
         </svg>
-        <span className="h-1 w-1 rounded-full bg-[#E8C77B]" />
-        <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C99B48]/85 muhurat-line-draw" />
+
+        <svg viewBox="0 0 46 30" className="w-9 h-6 sm:w-10 sm:h-7 shrink-0" fill="none">
+          <path
+            d="M23 2 C26.5 9, 26.5 16, 23 22 C19.5 16, 19.5 9, 23 2 Z"
+            fill="#FFF0BD"
+            stroke="#B88939"
+            strokeWidth="0.75"
+          />
+          <path
+            d="M21 22 C14.5 19.5, 11 13.5, 12.2 8 C16.8 10, 19.5 15, 21 22 Z"
+            fill="#E5BD65"
+            fillOpacity="0.9"
+          />
+          <path
+            d="M25 22 C31.5 19.5, 35 13.5, 33.8 8 C29.2 10, 26.5 15, 25 22 Z"
+            fill="#E5BD65"
+            fillOpacity="0.9"
+          />
+          <path
+            d="M19 23 C11.5 23.5, 5.5 20, 3 14.5 C8.8 14, 14 17, 19 23 Z"
+            fill="#B88939"
+            fillOpacity="0.82"
+          />
+          <path
+            d="M27 23 C34.5 23.5, 40.5 20, 43 14.5 C37.2 14, 32 17, 27 23 Z"
+            fill="#B88939"
+            fillOpacity="0.82"
+          />
+          <path d="M15 26.5 C20 24.5, 26 24.5, 31 26.5" stroke="#E5BD65" strokeWidth="1.1" strokeLinecap="round" />
+        </svg>
+
+        <svg viewBox="0 0 88 22" className="w-16 sm:w-20 h-4 text-[#E5BD65] -scale-x-100 shrink-0" fill="none">
+          <path
+            d="M4 11 H34 C44 11, 48 4, 54 6.5 C59 9, 54 15, 62 12 C70 9, 76 4, 84 11"
+            stroke="currentColor"
+            strokeWidth="1.05"
+            strokeLinecap="round"
+            strokeOpacity="0.85"
+          />
+          <circle cx="48" cy="14.5" r="1.4" fill="#FFF0BD" fillOpacity="0.8" />
+          <circle cx="71" cy="14" r="1.1" fill="#E5BD65" fillOpacity="0.7" />
+        </svg>
       </div>
 
-      {/* Subtitle Flanked by Thin Gold Rules */}
-      <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 px-4">
-        <span className="h-[1px] w-7 sm:w-12 bg-[#C99B48]/75 muhurat-line-draw" aria-hidden="true" />
-        <p className="font-gu-sans text-xs sm:text-sm md:text-[15px] text-[#E8C77B] font-medium tracking-wide">
-          {subtitle}
-        </p>
-        <span className="h-[1px] w-7 sm:w-12 bg-[#C99B48]/75 muhurat-line-draw" aria-hidden="true" />
-      </div>
-
-      {/* Main Heading (`શુભ મુહૂર્ત`) */}
-      <div className="overflow-hidden py-1">
-        <h2 className="muhurat-main-title font-gu-display text-[clamp(2.1rem,4.8vw,3.85rem)] font-bold text-[#FFF3D9] leading-[1.18] drop-shadow-[0_4px_18px_rgba(24,3,6,0.55)]">
+      {/* Main Champagne-Gold Gujarati Display Heading (`શુભ લગ્ન મુહૂર્ત`) */}
+      <div className="overflow-hidden py-0.5">
+        <h2
+          className="muhurat-main-title font-gu-display text-[clamp(1.95rem,3.6vw,3.15rem)] font-bold leading-[1.18] tracking-normal"
+          style={{
+            color: '#E5BD65',
+            textShadow: '0 3px 16px rgba(24, 2, 5, 0.72), 0 1px 0 rgba(255, 240, 189, 0.25)',
+          }}
+        >
           {heading}
         </h2>
       </div>
 
-      {/* Bottom Scrollwork Filigree Divider */}
-      <div className="mt-2.5 flex items-center justify-center gap-2.5 w-48 sm:w-64" aria-hidden="true">
-        <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#C99B48]/80 muhurat-line-draw" />
-        <svg viewBox="0 0 64 14" className="w-12 h-3 text-[#E8C77B] shrink-0" fill="none">
-          <path
-            d="M4 7 H18 C22 7, 25 2, 28 4.5 C31 7, 26 11, 32 7 C38 3, 33 7, 36 9.5 C39 12, 42 7, 46 7 H60"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            strokeLinecap="round"
-          />
-          <circle cx="32" cy="7" r="1.8" fill="currentColor" />
-        </svg>
-        <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#C99B48]/80 muhurat-line-draw" />
+      {/* Original Gujarati Countdown Introduction Flanked by Thin Gold Rules */}
+      <div className="mt-2.5 flex items-center justify-center gap-3 sm:gap-4 w-full max-w-[540px] px-2">
+        <span
+          className="h-[1px] flex-1 max-w-[64px] sm:max-w-[96px] bg-gradient-to-r from-transparent to-[#E5BD65]/80 muhurat-line-draw"
+          aria-hidden="true"
+        />
+        <p className="font-gu-serif text-[13.5px] sm:text-sm md:text-[15.5px] font-medium text-[#FFF4DE]/95 leading-snug">
+          {subtitle}
+        </p>
+        <span
+          className="h-[1px] flex-1 max-w-[64px] sm:max-w-[96px] bg-gradient-to-l from-transparent to-[#E5BD65]/80 muhurat-line-draw"
+          aria-hidden="true"
+        />
       </div>
     </header>
   );

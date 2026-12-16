@@ -1,15 +1,18 @@
 import React from 'react';
 import { MandalaSvg } from '../decorative/MandalaSvg';
+import { HeritageBottomBorder } from '../closing/HeritageBottomBorder';
 
 interface MuhuratDecorationsProps {
   enableMotion?: boolean;
 }
 
 /**
- * Clean atmospheric backdrop for શુભ મુહૂર્ત:
- * - Zero upper-corner clutter (no bells, garlands, arches, or particles)
- * - Soft radial royal maroon lighting over deep burgundy edges
- * - Subtle edge-anchored mandalas + lower brass jasmine & rose-petal bowls + perspective floor rangoli
+ * Handcrafted environment matching reference image:
+ * - Deep royal burgundy & maroon radial vignette with subtle paper texture
+ * - Engraved antique-gold upper-left & upper-right corner palace brackets
+ * - Photorealistic swinging brass wedding bells suspended on top edges (desktop/tablet)
+ * - Soft cropped side mandalas on far left/right edges
+ * - Continuous bottom antique-gold heritage floral border
  */
 export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = React.memo(({
   enableMotion = true,
@@ -19,16 +22,16 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = React.memo(
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Controlled Maroon Center Highlight over Deep Burgundy Vignette */}
+      {/* Controlled Maroon Spotlight over Deep Burgundy Vignette */}
       <div
         className="muhurat-bg-glow absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 68% 58% at 50% 44%, #780D18 0%, #5B0812 56%, #48070E 100%)',
+            'radial-gradient(ellipse 68% 60% at 54% 46%, #740B16 0%, #570710 56%, #48070E 100%)',
         }}
       />
 
-      {/* Subtle Paper / Fabric Texture Blending */}
+      {/* Subtle Handmade Texture Blend */}
       <div
         className="absolute inset-0 opacity-[0.06] mix-blend-soft-light"
         style={{
@@ -38,93 +41,156 @@ export const MuhuratDecorations: React.FC<MuhuratDecorationsProps> = React.memo(
         }}
       />
 
-      {/* Left & Right Subtle Edge Mandalas (viewport-gated rotation) */}
-      <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 opacity-40 md:opacity-60">
-        <MandalaSvg
-          variant="on-maroon"
-          animate={enableMotion}
-          opacity={0.28}
-          className="w-[240px] h-[240px] md:w-[320px] md:h-[320px] lg:w-[380px] lg:h-[380px]"
+      {/* Upper-Left & Upper-Right Carved Palace Corner Brackets */}
+      <svg
+        viewBox="0 0 240 220"
+        className="hidden sm:block absolute top-0 left-0 w-[130px] md:w-[175px] lg:w-[215px] h-auto text-[#E5BD65] opacity-85"
+        fill="none"
+      >
+        <path
+          d="M0 0 L220 0 C175 18, 130 34, 96 64 C62 94, 28 138, 0 198 Z"
+          fill="#650810"
+          fillOpacity="0.6"
+        />
+        <path
+          d="M214 2 C164 18, 118 36, 86 68 C54 100, 22 142, 2 194"
+          stroke="#E5BD65"
+          strokeOpacity="0.72"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M192 2 C148 16, 108 32, 78 60 C48 88, 20 128, 2 172"
+          stroke="#B88939"
+          strokeOpacity="0.55"
+          strokeWidth="0.9"
+        />
+        {/* Subtle corner filigree scroll */}
+        <path
+          d="M18 18 C48 18, 72 34, 58 58 C44 82, 16 62, 18 18 Z"
+          stroke="#E5BD65"
+          strokeOpacity="0.28"
+          strokeWidth="1"
+        />
+      </svg>
+
+      <svg
+        viewBox="0 0 240 220"
+        className="hidden sm:block absolute top-0 right-0 w-[130px] md:w-[175px] lg:w-[215px] h-auto -scale-x-100 text-[#E5BD65] opacity-85"
+        fill="none"
+      >
+        <path
+          d="M0 0 L220 0 C175 18, 130 34, 96 64 C62 94, 28 138, 0 198 Z"
+          fill="#650810"
+          fillOpacity="0.6"
+        />
+        <path
+          d="M214 2 C164 18, 118 36, 86 68 C54 100, 22 142, 2 194"
+          stroke="#E5BD65"
+          strokeOpacity="0.72"
+          strokeWidth="1.6"
+        />
+        <path
+          d="M192 2 C148 16, 108 32, 78 60 C48 88, 20 128, 2 172"
+          stroke="#B88939"
+          strokeOpacity="0.55"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M18 18 C48 18, 72 34, 58 58 C44 82, 16 62, 18 18 Z"
+          stroke="#E5BD65"
+          strokeOpacity="0.28"
+          strokeWidth="1"
+        />
+      </svg>
+
+      {/* Photorealistic Hanging Brass Bells Under Left & Right Arches (Hidden on compact phones) */}
+      <div className="hidden md:block absolute top-[22px] lg:top-[30px] left-[28px] lg:left-[48px] z-[5]">
+        <img
+          src="/assets/ornaments/muhurat-brass-bell.webp"
+          alt=""
+          width={148}
+          height={420}
+          loading="lazy"
+          decoding="async"
+          className={`w-[36px] lg:w-[44px] h-auto origin-top drop-shadow-[0_10px_16px_rgba(14,1,3,0.65)] ${
+            enableMotion ? 'animate-diya-sway' : ''
+          }`}
         />
       </div>
-      <div className="hidden sm:block absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 opacity-40 md:opacity-60">
-        <MandalaSvg
-          variant="on-maroon"
-          animate={enableMotion}
-          opacity={0.28}
-          className="w-[240px] h-[240px] md:w-[320px] md:h-[320px] lg:w-[380px] lg:h-[380px]"
+      <div className="hidden md:block absolute top-[12px] lg:top-[18px] left-[66px] lg:left-[98px] z-[5]">
+        <img
+          src="/assets/ornaments/muhurat-brass-bell.webp"
+          alt=""
+          width={148}
+          height={420}
+          loading="lazy"
+          decoding="async"
+          className={`w-[28px] lg:w-[34px] h-auto origin-top drop-shadow-[0_8px_14px_rgba(14,1,3,0.6)] ${
+            enableMotion ? 'animate-diya-sway' : ''
+          }`}
+          style={{ animationDelay: '-1.6s' }}
         />
       </div>
 
-      {/* Lower Marble Horizon Sheen */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-28 sm:h-36"
-        style={{
-          background:
-            'linear-gradient(180deg, transparent 0%, rgba(152, 25, 35, 0.24) 48%, rgba(56, 5, 11, 0.88) 100%)',
-        }}
-      />
-
-      {/* Subtle Perspective Golden Floor Rangoli Accent */}
-      <div className="muhurat-floor-decor absolute bottom-0 inset-x-0 flex justify-center overflow-hidden">
-        <div
-          className="w-[240px] sm:w-[340px] md:w-[420px] h-[140px] sm:h-[180px] opacity-40 -mb-14 sm:-mb-18"
-          style={{
-            transform: 'perspective(460px) rotateX(68deg)',
-          }}
-        >
-          <MandalaSvg
-            variant="on-maroon"
-            animate={false}
-            opacity={0.75}
-            className="w-full h-full"
-          />
-        </div>
+      <div className="hidden md:block absolute top-[22px] lg:top-[30px] right-[28px] lg:right-[48px] z-[5]">
+        <img
+          src="/assets/ornaments/muhurat-brass-bell.webp"
+          alt=""
+          width={148}
+          height={420}
+          loading="lazy"
+          decoding="async"
+          className={`w-[36px] lg:w-[44px] h-auto origin-top drop-shadow-[0_10px_16px_rgba(14,1,3,0.65)] ${
+            enableMotion ? 'animate-diya-sway' : ''
+          }`}
+          style={{ animationDelay: '-0.8s' }}
+        />
+      </div>
+      <div className="hidden md:block absolute top-[12px] lg:top-[18px] right-[66px] lg:right-[98px] z-[5]">
+        <img
+          src="/assets/ornaments/muhurat-brass-bell.webp"
+          alt=""
+          width={148}
+          height={420}
+          loading="lazy"
+          decoding="async"
+          className={`w-[28px] lg:w-[34px] h-auto origin-top drop-shadow-[0_8px_14px_rgba(14,1,3,0.6)] ${
+            enableMotion ? 'animate-diya-sway' : ''
+          }`}
+          style={{ animationDelay: '-2.4s' }}
+        />
       </div>
 
-      {/* Bottom-Left Brass Jasmine Bowl & Loose Blooms */}
-      <div className="muhurat-floor-decor absolute bottom-1 sm:bottom-2 -left-3 sm:left-3 lg:left-8 w-[104px] sm:w-[148px] md:w-[178px] lg:w-[210px] z-[4]">
-        <picture>
-          <source type="image/webp" srcSet="/assets/ornaments/muhurat-bowl-jasmine.webp" />
-          <img
-            src="/assets/ornaments/muhurat-bowl-jasmine.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-auto drop-shadow-[0_10px_20px_rgba(20,2,5,0.68)]"
-          />
-        </picture>
+      {/* Left & Right Subtle Cropped Edge Mandalas */}
+      <div className="hidden sm:block absolute left-0 top-[54%] -translate-y-1/2 -translate-x-1/2 opacity-30 md:opacity-45">
+        <MandalaSvg
+          variant="on-maroon"
+          animate={false}
+          opacity={0.28}
+          className="w-[240px] h-[240px] md:w-[310px] md:h-[310px] lg:w-[370px] lg:h-[370px]"
+        />
+      </div>
+      <div className="hidden sm:block absolute right-0 top-[54%] -translate-y-1/2 translate-x-1/2 opacity-30 md:opacity-45">
+        <MandalaSvg
+          variant="on-maroon"
+          animate={false}
+          opacity={0.28}
+          className="w-[240px] h-[240px] md:w-[310px] md:h-[310px] lg:w-[370px] lg:h-[370px]"
+        />
       </div>
 
-      {/* Bottom-Right Brass Rose-Petal Bowl & Petals */}
-      <div className="muhurat-floor-decor absolute bottom-1 sm:bottom-2 -right-3 sm:right-3 lg:right-8 w-[104px] sm:w-[148px] md:w-[178px] lg:w-[210px] z-[4]">
-        <picture>
-          <source type="image/webp" srcSet="/assets/ornaments/muhurat-bowl-petals.webp" />
-          <img
-            src="/assets/ornaments/muhurat-bowl-petals.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-auto drop-shadow-[0_10px_20px_rgba(20,2,5,0.68)]"
-          />
-        </picture>
-      </div>
-
-      {/* Gentle Top & Bottom Seamless Blending Edges into Surrounding Sections */}
+      {/* Top Subtle Feather Into Section */}
       <div
         className="absolute inset-x-0 top-0 h-8"
         style={{
-          background:
-            'linear-gradient(180deg, rgba(72,7,14,0.4) 0%, transparent 100%)',
+          background: 'linear-gradient(180deg, rgba(72,7,14,0.4) 0%, transparent 100%)',
         }}
       />
-      <div
-        className="absolute inset-x-0 bottom-0 h-8"
-        style={{
-          background:
-            'linear-gradient(0deg, rgba(72,7,14,0.45) 0%, transparent 100%)',
-        }}
-      />
+
+      {/* Continuous Bottom Antique-Gold Heritage Border */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[6]">
+        <HeritageBottomBorder className="!bg-[#3E050B]" />
+      </div>
     </div>
   );
 });
