@@ -22,8 +22,7 @@ export const WeddingMonogram: React.FC<WeddingMonogramProps> = ({
         alt="Akash & Palak Wedding Monogram"
         width={2048}
         height={2048}
-        loading="lazy"
-        decoding="async"
+        decoding="sync"
         className="w-full h-full object-contain select-none"
       />
     </div>
