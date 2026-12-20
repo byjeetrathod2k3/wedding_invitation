@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { weddingConfig, type Language } from '../../config/weddingConfig';
 import { HeritagePlaqueFrame } from './HeritagePlaqueFrame';
 
@@ -12,11 +12,12 @@ interface FamilyDetailsCardProps {
   enableOrbit?: boolean;
 }
 
-const LotusHorizontalDivider: React.FC<{ widthClass?: string }> = ({
+export const LotusHorizontalDivider: React.FC<{ widthClass?: string; className?: string }> = ({
   widthClass = 'w-44 sm:w-52',
+  className = 'my-2.5 sm:my-3.5',
 }) => (
   <div
-    className={`family-card-reveal relative z-10 mx-auto my-2.5 sm:my-3.5 flex items-center justify-center gap-2 ${widthClass}`}
+    className={`family-card-reveal relative z-10 mx-auto ${className} flex items-center justify-center gap-2 ${widthClass}`}
     aria-hidden="true"
   >
     <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#B89452]/80 to-[#B89452]" />
@@ -31,48 +32,53 @@ const LotusHorizontalDivider: React.FC<{ widthClass?: string }> = ({
   </div>
 );
 
-const OrnamentalSideLabel: React.FC<{ text: string }> = ({ text }) => (
-  <div className="family-card-label relative z-30 mx-auto -mb-[20px] min-w-[148px] sm:min-w-[162px] h-[40px] flex items-center justify-center px-6">
-    {/* Double-Bordered Scalloped Crest Label SVG */}
-    <svg
-      viewBox="0 0 180 44"
-      preserveAspectRatio="none"
-      className="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_4px_10px_rgba(56,39,31,0.10)]"
-      fill="none"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="sideBadgeFill" x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FFFDF7" />
-          <stop offset="55%" stopColor="#FBF6EB" />
-          <stop offset="100%" stopColor="#F4EADB" />
-        </linearGradient>
-      </defs>
-      {/* Outer crest with subtle upward central lotus peak */}
-      <path
-        d="M 22 9 L 76 9 C 82 9, 86 5, 90 2 C 94 5, 98 9, 104 9 L 158 9 C 169 9, 177 15, 177 24 C 177 33, 169 39, 158 39 L 22 39 C 11 39, 3 33, 3 24 C 3 15, 11 9, 22 9 Z"
-        fill="url(#sideBadgeFill)"
-        stroke="#B89452"
-        strokeWidth="1.4"
-      />
-      {/* Inner delicate gold hairline */}
-      <path
-        d="M 24 12.5 L 77 12.5 C 83 12.5, 86.5 9, 90 6.5 C 93.5 9, 97 12.5, 103 12.5 L 156 12.5 C 165 12.5, 172 17, 172 24 C 172 31, 165 35.5, 156 35.5 L 24 35.5 C 15 35.5, 8 31, 8 24 C 8 17, 15 12.5, 24 12.5 Z"
-        stroke="#E5C578"
-        strokeOpacity="0.72"
-        strokeWidth="0.85"
-      />
-    </svg>
+export const OrnamentalSideLabel: React.FC<{ text: string }> = ({ text }) => {
+  const uid = useId().replace(/:/g, '');
+  const gradId = `sideBadgeFill-${uid}`;
 
-    <span className="relative z-10 mt-1 flex items-center justify-center gap-2">
-      <span className="h-1 w-1 rounded-full bg-[#B89452]" aria-hidden="true" />
-      <span className="font-gu-sans text-[13.5px] sm:text-[14.5px] font-semibold text-[#781E25] leading-none whitespace-nowrap">
-        {text}
+  return (
+    <div className="family-card-label relative z-30 mx-auto -mb-[20px] min-w-[148px] sm:min-w-[166px] h-[40px] flex items-center justify-center px-6">
+      {/* Double-Bordered Scalloped Crest Label SVG */}
+      <svg
+        viewBox="0 0 180 44"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full drop-shadow-[0_4px_10px_rgba(56,39,31,0.10)]"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FFFDF7" />
+            <stop offset="55%" stopColor="#FBF6EB" />
+            <stop offset="100%" stopColor="#F4EADB" />
+          </linearGradient>
+        </defs>
+        {/* Outer crest with subtle upward central lotus peak */}
+        <path
+          d="M 22 9 L 76 9 C 82 9, 86 5, 90 2 C 94 5, 98 9, 104 9 L 158 9 C 169 9, 177 15, 177 24 C 177 33, 169 39, 158 39 L 22 39 C 11 39, 3 33, 3 24 C 3 15, 11 9, 22 9 Z"
+          fill={`url(#${gradId})`}
+          stroke="#B89452"
+          strokeWidth="1.4"
+        />
+        {/* Inner delicate gold hairline */}
+        <path
+          d="M 24 12.5 L 77 12.5 C 83 12.5, 86.5 9, 90 6.5 C 93.5 9, 97 12.5, 103 12.5 L 156 12.5 C 165 12.5, 172 17, 172 24 C 172 31, 165 35.5, 156 35.5 L 24 35.5 C 15 35.5, 8 31, 8 24 C 8 17, 15 12.5, 24 12.5 Z"
+          stroke="#E5C578"
+          strokeOpacity="0.72"
+          strokeWidth="0.85"
+        />
+      </svg>
+
+      <span className="relative z-10 mt-1 flex items-center justify-center gap-2">
+        <span className="h-1 w-1 rounded-full bg-[#B89452]" aria-hidden="true" />
+        <span className="font-gu-sans text-[13.5px] sm:text-[14.5px] font-semibold text-[#781E25] leading-none whitespace-nowrap">
+          {text}
+        </span>
+        <span className="h-1 w-1 rounded-full bg-[#B89452]" aria-hidden="true" />
       </span>
-      <span className="h-1 w-1 rounded-full bg-[#B89452]" aria-hidden="true" />
-    </span>
-  </div>
-);
+    </div>
+  );
+};
 
 export const FamilyDetailsCard: React.FC<FamilyDetailsCardProps> = ({
   side,

@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef } from 'react';
 import { weddingConfig, type Language } from '../config/weddingConfig';
 import { usePerformanceTier } from '../hooks/usePerformanceTier';
 import { MandalaSvg } from '../components/decorative/MandalaSvg';
@@ -16,7 +15,6 @@ interface Section06FamiliesProps {
 
 export const Section06Families: React.FC<Section06FamiliesProps> = ({ lang }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const [showExtended, setShowExtended] = useState(false);
   const perf = usePerformanceTier();
   const { families } = weddingConfig;
 
@@ -25,18 +23,12 @@ export const Section06Families: React.FC<Section06FamiliesProps> = ({ lang }) =>
     isLightweight: perf.tier === 'lightweight',
   });
 
-  // Re-sync ScrollTrigger positions cleanly whenever extended family details expand or collapse
-  useEffect(() => {
-    const rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(rafId);
-  }, [showExtended]);
-
   return (
     <section
       id="families"
       ref={sectionRef}
       aria-label={families.heading[lang]}
-      className="relative overflow-x-clip bg-[#FBF6EB] text-[#38271F] pt-7 pb-10 sm:pt-9 sm:pb-12 lg:pt-10 lg:pb-14 px-4 sm:px-8 md:px-12 lg:px-16"
+      className="relative overflow-x-clip bg-[#FBF6EB] text-[#38271F] pt-7 pb-14 sm:pt-9 sm:pb-16 lg:pt-10 lg:pb-20 px-4 sm:px-8 md:px-12 lg:px-16"
     >
       {/* Seamless architectural paper texture, Mughal scalloped arch crest & natural floral clusters */}
       <HeritageArchBackdrop enableMotion={!perf.reducedMotion && perf.tier !== 'lightweight'} />
@@ -83,11 +75,9 @@ export const Section06Families: React.FC<Section06FamiliesProps> = ({ lang }) =>
           </div>
         </div>
 
-        {/* Toggleable Nimantrak, Mosal, Bhanej, Tahuko & Lineage */}
+        {/* Permanently Visible Nimantrak, Mosal, Bhanej, Tahuko & Lineage */}
         <ExtendedFamilyDrawer
           lang={lang}
-          isOpen={showExtended}
-          onToggle={() => setShowExtended((prev) => !prev)}
           enableOrbit={!perf.reducedMotion && perf.tier !== 'lightweight'}
         />
       </div>
